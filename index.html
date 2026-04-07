@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>P9 Curator wears</title>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;700&display=swap');
+
+		/* --- COLOR VARIABLES --- */
+		:root { 
+			--primary: #1e3a8a; 
+			--accent: #fbbf24; 
+			--bg-color: #f8fafc; 
+			--card-bg: #ffffff; 
+			--text-main: #1e293b;
+			--text-muted: #64748b;
+			--border: #e2e8f0;
+			--form-bg: #111111;
+			--input-bg: #1a1a1a;
+		}
+
+		/* --- DARK MODE OVERRIDES (Following Phone Settings) --- */
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--bg-color: #121212; /* Premium Charcoal */
+				--card-bg: #1e1e1e;   /* Slightly lighter grey for cards */
+				--text-main: #f8fafc;
+				--text-muted: #cbd5e1;
+				--border: #333333;
+				--primary: #3b82f6;   /* Brighter blue for dark mode visibility */
+			}
+		}
+
+		body { 
+			font-family: 'Poppins', sans-serif; 
+			margin: 0; 
+			background-color: var(--bg-color); 
+			color: var(--text-main); 
+			transition: background-color 0.4s ease, color 0.4s ease;
+		}
+
+		header { 
+			background: linear-gradient(135deg, #1e3a8a, #3b82f6); 
+			color: #ffffff; 
+			padding: 60px 20px; 
+			text-align: center; 
+			clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); 
+		}
+
+		header h1 { 
+			font-family: 'Bebas Neue', cursive; 
+			font-size: 3.5rem; 
+			margin: 0; 
+			color: var(--accent); 
+		}
+
+		.gallery { 
+			display: grid; 
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+			gap: 25px; 
+			padding: 40px 20px; 
+			max-width: 1400px; 
+			margin: 0 auto; 
+		}
+
+		.product { 
+			background: var(--card-bg); 
+			border-radius: 20px; 
+			overflow: hidden; 
+			box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); 
+			border: 1px solid var(--border); 
+			display: flex; 
+			flex-direction: column; 
+			transition: transform 0.3s ease, background-color 0.4s ease;
+		}
+		
+		.product:hover { transform: translateY(-5px); }
+
+		.main-display { width: 100%; height: 350px; object-fit: cover; }
+
+		.thumbnail-row { 
+			display: flex; 
+			justify-content: center; 
+			gap: 8px; 
+			padding: 10px; 
+			background: var(--card-bg); 
+			border-top: 1px solid var(--border); 
+		}
+
+		.thumb { 
+			width: 65px; 
+			height: 65px; 
+			object-fit: cover; 
+			border-radius: 8px; 
+			cursor: pointer; 
+			border: 2px solid transparent; 
+			transition: 0.2s; 
+		}
+
+		.thumb:hover { border-color: var(--accent); }
+
+		.product-info { padding: 20px; flex-grow: 1; }
+
+		.product-info h3 { 
+			margin: 0; 
+			color: var(--primary); 
+			font-size: 1.1rem; 
+			text-transform: uppercase; 
+		}
+
+		.price { 
+			font-size: 1.4rem; 
+			font-weight: 700; 
+			color: #10b981; 
+			margin: 10px 0; 
+		}
+
+		.order-section { 
+			background-color: #000000; 
+			padding: 80px 20px; 
+			color: #ffffff; 
+			margin-top: 50px; 
+			border-top: 4px solid var(--accent); 
+		}
+
+		.order-form { 
+			max-width: 450px; 
+			margin: 0 auto; 
+			background: var(--form-bg); 
+			padding: 35px; 
+			border-radius: 24px; 
+			border: 1px solid #333; 
+		}
+
+		.order-form h2 { 
+			font-family: 'Bebas Neue'; 
+			font-size: 3rem; 
+			color: var(--accent); 
+			margin-bottom: 20px; 
+			text-align: center; 
+		}
+
+		input, select { 
+			width: 100%; 
+			padding: 16px; 
+			margin: 12px 0; 
+			border-radius: 12px; 
+			border: 2px solid #333; 
+			background: var(--input-bg); 
+			color: white; 
+			box-sizing: border-box; 
+			font-family: 'Poppins';
+		}
+
+		button { 
+			width: 100%; 
+			background: var(--accent); 
+			color: #000; 
+			padding: 20px; 
+			border: none; 
+			border-radius: 12px; 
+			font-weight: 800; 
+			text-transform: uppercase; 
+			cursor: pointer; 
+			transition: 0.3s; 
+		}
+		
+		button:hover { background: #eab308; }
+	</style>
+</head>
+<body>
+
+<header>
+	<h1>P9_CURATOR WEARS</h1>
+	<p>BEYOND THE ORIGINAL</p>
+</header>
+
+<section class="gallery">
+	<div class="product">
+		<img src="https://i.postimg.cc/jS9vk3Pj/F94D7493-0DFB-43E0-AD1D-C756AF10DF6C.jpg" class="main-display">
+		<div class="product-info"><h3>P9 Curator Fractal Beanie </h3><p class="price">₦30,000</p></div>
+	</div>
+	<div class="product">
+		<img src="https://i.postimg.cc/yd5VJHZY/BD62CFC9-CAEE-4DD4-A1DD-6D593A035AB5.jpg" id="img2" class="main-display">
+	
+		<div class="product-info"><h3>P9 Curator Always God Tee - White </h3><p class="price">₦50,000</p></div>
+	</div>
+	<div class="product">
+		<img src="https://i.postimg.cc/rp7VsT4n/853BC73B-1267-4ABE-8629-326C97094652.jpg" class="main-display">
+		<div class="product-info"><h3>P9 'COMMAND' MILITARY CAP (BLK)</h3><p class="price">₦20,000</p></div>
+	</div>
+
+	<div class="product"><img src="https://i.postimg.cc/rwK2rbqk/82C0B088-EF7C-45C1-96C3-52255A85FD81.jpg" id="img4" class="main-display"><div class="product-info"><h3>P9 'CYPHER' V1 TRACKSUIT (BLU)</h3><p class="price">₦100,000</p></div></div>
+	
+	<div class="product"><img src="https://i.postimg.cc/NMG4yhw5/56FD6837-EA61-46B3-B80C-8F525B6A5CF7.jpg" id="img5" class="main-display"><div class="product-info"><h3>P9 'COMMAND' MILITARY CAP (KHA)</h3><p class="price">₦20,000</p></div></div>
+	
+	<div class="product"><img src="https://i.postimg.cc/fWJpzPfJ/7EAA44D9-5315-44F3-9C3C-C5EA9B994FF9.jpg" id="img6" class="main-display"><div class="product-info"><h3>P9 'DISTRESSED' CAPS (6 COLORS) </h3><p class="price">₦20,000 each</p></div></div>
+	
+	<div class="product"><img src="https://i.postimg.cc/XqfwN32B/A8B56AC4-38C4-464F-9D62-BF2B283C92EF.jpg" id="img7" class="main-display"><div class="product-info"><h3>P9 'CYPHER' V1 TRACKSUIT (PUR)</h3><p class="price">₦100,000</p></div></div>
+	
+	
+	<div class="product"><img src="https://i.postimg.cc/DyVTtFkj/7DFAE433-B4BD-48F2-B2C3-7059A243743C.jpg" id="img9" class="main-display"><div class="product-info"><h3>P9 'CYPHER' V1 TRACKSUIT (GRN) </option>
+				<op</h3><p class="price">₦100,000</p></div></div>
+	
+	<div class="product"><img src="https://i.postimg.cc/mgyBYnnK/72E851A1-50FF-4A44-A975-89C5871DD77A.jpg" id="img10" class="main-display"><div class="product-info"><h3>P9 'CYPHER' V1 TRACKSUIT (WHT) </h3><p class="price">₦100,000</p></div></div>
+	
+	<div class="product"><img src="https://i.postimg.cc/SsTWJDqN/40F0B07A-9A4D-42D3-BC6F-701C6DD99C98.jpg" id="img11" class="main-display"><div class="product-info"><h3>P9 Curator ALWAYS GOD' TEE (PURPLE) </h3><p class="price">₦50,000</p></div></div>
+	
+	<div class="product"><img src="https://i.postimg.cc/DzrwmZQV/1127D24B-01E8-4CC2-8D65-DD14C2BBE0A4.jpg" id="img12" class="main-display"><div class="product-info"><h3>P9 CURATOR 'PHARAOH' TEE (WHT) </h3><p class="price">₦60,000</p></div></div>
+	<div class="product"><img src="https://i.postimg.cc/ydfBSSkv/D8AFAC49-E98B-4C9F-9C81-1CBCC0D85B45.jpg" id="img13" class="main-display"><div class="product-info"><h3>P9 CURATOR 'PHARAOH' TEE (BLK) </h3><p class="price">₦60,000</p></div></div>
+	<div class="product"><img src="https://i.postimg.cc/3wpGKYbK/77F821FB-B3F2-452F-A882-9FAF8AED5DDC.jpg" id="img14" class="main-display"><div class="product-info"><h3>P9 Curator'IGNITE' FLAME TANK </h3><p class="price">₦30,000</p></div></div>
+	<div class="product"><img src="https://i.postimg.cc/SR4f0JS0/7970A135-DE93-4201-9DA1-9ABCB2EFE20D.jpg" id="img15" class="main-display"><div class="product-info"><h3>BEYOND ORIGINAL' GRAPHIC TEE</h3><p class="price">₦50,000</p></div></div>
+	
+	<div class="product"><img src="https://i.postimg.cc/9fW2fBLW/50765AD2-1A00-4084-BB63-E4FFC0470594.jpg" id="img16" class="main-display"><div class="product-info"><h3>BEYOND ORIGINAL' SLEEVELESS</h3><p class="price">₦40,000</p></div></div>
+	<div class="product"><img src="https://i.postimg.cc/pXJRM7Bj/7C10D005-5B98-4C79-AF96-55602EBB791D.jpg" id="img17" class="main-display"><div class="product-info"><h3>P9 Curator COLLECTION 01 LOOKBOOK FULL PIECE</h3><p class="price">₦120,000</p></div></div>
+	
+</section>
+
+ <section class="order-section">
+	<div class="order-form">
+		<h2>Place Your Order</h2>
+		<form id="whatsappForm">
+			<input type="text" id="custName" placeholder="Your Full Name" required>
+			<select id="Clothtype" required>
+				<option value="" disabled selected>Select Your Cloth</option>
+				<option> P9 Curator Fractal Beanie </option>
+				<option> P9 Curator Always God Tee - White </option>
+				<option> P9 'COMMAND' MILITARY CAP (BLK) </option>
+				<option> P9 'CYPHER' V1 TRACKSUIT (BLU) </option>
+				<option> P9 'COMMAND' MILITARY CAP (KHA) </option>
+				<option> P9 'DISTRESSED' CAPS (6 COLORS) </option>
+				<option> P9 'CYPHER' V1 TRACKSUIT (PUR) </option>
+				<option> P9 'CYPHER' V1 TRACKSUIT (GRN) </option>
+				<option> P9 'CYPHER' V1 TRACKSUIT (WHT) </option>
+				<option> P9 CURATOR ALWAYS GOD' TEE (PURPLE) </option>
+				<option> P9 CURATOR 'PHARAOH' TEE (WHT) </option>
+				<option> P9 CURATOR 'PHARAOH' TEE (BLK) </option>
+				<option> P9 'IGNITE' FLAME TANK </option>
+				<option> BEYOND ORIGINAL' SLEEVELESS </option>
+				<option> BEYOND ORIGINAL' GRAPHIC TEE </option>
+				<option> P9 CURATOR COLLECTION 01 LOOKBOOK FULL PIECE </option>
+				
+			</select>
+			<select id="Clothsize" required>
+				<option value="" disabled selected>Select Size</option>
+				<option>Medium</option>
+				<option>Large</option>
+				<option>XL</option>
+				<option>XXL</option>
+			</select>
+			<button type="submit">Order via WhatsApp</button>
+		</form>
+	</div>
+</section>
+
+<script>
+	function swap(id, src) { document.getElementById(id).src = src; }
+	document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+		e.preventDefault();
+		const name = document.getElementById('custName').value;
+		const Cloth = document.getElementById('Clothtype').value;
+		const size = document.getElementById('Clothsize').value;
+		const msg = `Hello P9_Curatorwears!%0A%0AOrder:%0A*Name:* ${name}%0A*Cloth:* ${Cloth}%0A*Size:* ${size}%0A%0APlease send account details.`;
+		window.location.href = `https://wa.me/2349118201304?text=${msg}`;
+	});
+</script>
+</body>
+</html>
